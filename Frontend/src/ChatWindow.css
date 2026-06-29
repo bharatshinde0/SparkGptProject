@@ -1,0 +1,370 @@
+.chatWindowView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    flex: 1;
+    position: relative;
+    background-color: var(--bg-slate);
+}
+
+/* Navbar */
+.chatNavbarView {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 32px;
+    height: 64px;
+    background: color-mix(in srgb, var(--bg-white) 86%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-default);
+    z-index: 5;
+}
+
+.navWorkspaceInfoLeft {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sparkBrandButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 5px 9px 5px 6px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sparkBrandButton:hover {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--bg-white) 76%, transparent);
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-flat);
+}
+
+.sparkBrandGlyph {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4 72%, #f59e0b);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 950;
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
+}
+
+.logoMainTitleText {
+    font-size: 15px;
+    font-weight: 950;
+    color: var(--text-main);
+    letter-spacing: 0;
+}
+
+.slashDivider {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.navStatsRight {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    padding: 7px 13px 7px 8px;
+    border-radius: 999px;
+    background:
+        linear-gradient(135deg, rgba(79, 70, 229, 0.06), rgba(6, 182, 212, 0.04)),
+        var(--bg-white);
+    border: 1px solid var(--border-default);
+    cursor: pointer;
+    box-shadow: var(--shadow-flat);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.navStatsRight:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-soft);
+    transform: translateY(-1px);
+}
+
+.modelStatusIcon {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: #ffffff;
+    flex: 0 0 auto;
+}
+
+.modelStatusIcon.free {
+    background: linear-gradient(135deg, #64748b, #94a3b8);
+}
+
+.modelStatusIcon.medium {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+}
+
+.modelStatusIcon.pro {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.usageTextLabel {
+    font-size: 12px;
+    font-weight: 850;
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+/* Feed section */
+.chatWorkspaceFeed {
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+}
+
+/* Warning alert */
+.limitWarnAlertBanner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #fff5f5;
+    border: 1px solid #fee2e2;
+    border-radius: var(--radius-md);
+    margin: 16px 32px 0 32px;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.alertLeftMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alertWarnIcon {
+    color: #ef4444;
+    font-size: 13px;
+}
+
+.alertLeftMeta span {
+    font-size: 12.5px;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.alertUpgradeActionBtn {
+    background: var(--gradient-gold);
+    color: var(--bg-white);
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
+}
+
+/* Input system */
+.chatInputCoordinates {
+    padding: 18px 32px 22px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, transparent 0%, var(--bg-slate) 80%);
+    z-index: 2;
+}
+
+.optimizerPillsList {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pillBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-sub);
+    transition: all 0.2s ease;
+}
+
+.pillBtn:hover {
+    background: var(--bg-active);
+    color: var(--primary-indigo);
+    border-color: var(--border-hover);
+}
+
+.pillBtn i {
+    font-size: 9px;
+    color: inherit;
+}
+
+.inputAreaBox {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: 18px;
+    padding: 7px 7px 7px 18px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    transition: all 0.2s ease;
+}
+
+.inputAreaBox:focus-within {
+    border-color: var(--primary-indigo);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.06), var(--shadow-soft);
+}
+
+.inputAreaBox input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 11px 0;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+
+.inputAreaBox input::placeholder {
+    color: var(--text-muted);
+}
+
+.submitPromptBtn {
+    min-width: 42px;
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.24);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.submitPromptBtn:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 16px 36px rgba(79, 70, 229, 0.32), 0 0 0 4px rgba(79, 70, 229, 0.08);
+}
+
+.submitPromptBtn:disabled {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.submitPromptBtn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.24);
+}
+
+.submitPromptBtn svg,
+.submitPromptBtn span {
+    color: var(--bg-white);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.submitPromptBtn:disabled svg {
+    color: var(--text-muted);
+}
+
+.submitPromptBtn.loading {
+    min-width: 82px;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    box-shadow: 0 12px 26px rgba(239, 68, 68, 0.24);
+}
+
+.footerIngestDisclaimer {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .inputAreaBox,
+[data-theme="dark"] .pillBtn {
+    background: #111827;
+    border-color: #273449;
+}
+
+[data-theme="dark"] .sparkBrandButton:hover {
+    background: rgba(17, 24, 39, 0.74);
+    border-color: #273449;
+}
+
+[data-theme="dark"] .navStatsRight {
+    background:
+        linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(6, 182, 212, 0.08)),
+        #111827;
+    border-color: #334155;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="dark"] .navStatsRight:hover {
+    border-color: #4b5d78;
+    box-shadow: 0 16px 34px rgba(79, 70, 229, 0.18);
+}
+
+[data-theme="dark"] .submitPromptBtn {
+    background: linear-gradient(135deg, #6366f1, #0891b2);
+    box-shadow: 0 12px 28px rgba(6, 182, 212, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .submitPromptBtn:hover:not(:disabled) {
+    box-shadow: 0 18px 40px rgba(6, 182, 212, 0.24), 0 0 0 4px rgba(99, 102, 241, 0.16);
+}
+
+[data-theme="dark"] .submitPromptBtn:disabled {
+    background: #1f2937;
+}
+
+[data-theme="dark"] .chatInputCoordinates {
+    background: linear-gradient(180deg, transparent 0%, var(--bg-slate) 80%);
+}
+
+[data-theme="dark"] .limitWarnAlertBanner {
+    background: rgba(127, 29, 29, 0.22);
+    border-color: rgba(248, 113, 113, 0.28);
+}
+
+@media (max-width: 700px) {
+    .chatNavbarView {
+        padding: 12px 16px;
+    }
+
+    .logoMainTitleText {
+        font-size: 14px;
+    }
+
+    .inputAreaBox {
+        gap: 8px;
+        padding-left: 14px;
+    }
+}

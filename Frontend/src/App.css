@@ -1,0 +1,66 @@
+.App {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-slate);
+}
+
+.mainWorkspace {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  background-color: var(--bg-slate);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Global App Loader Screen */
+.sparkGlobalLoader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-slate);
+  gap: 16px;
+}
+
+.loaderIcon {
+  color: var(--primary-indigo);
+  filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.3));
+}
+
+.loaderSpinner {
+  color: var(--secondary-cyan);
+  animation: spin 0.9s linear infinite;
+}
+
+.sparkGlobalLoader span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .App {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .mainWorkspace {
+    height: auto;
+    min-height: calc(100vh - 76px);
+  }
+}

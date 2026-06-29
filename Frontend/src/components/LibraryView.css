@@ -1,0 +1,562 @@
+.libraryWrapperView {
+    padding: 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.libraryHeaderView {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.libTitleMain {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.libSubtitleMain {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+/* Global search bar styling */
+.searchBarContainer {
+    display: flex;
+    align-items: center;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    padding: 8px 14px;
+    min-width: 320px;
+    position: relative;
+    box-shadow: var(--shadow-flat);
+}
+
+.searchIconLib {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-right: 10px;
+}
+
+.searchBarContainer input {
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    outline: none;
+    flex: 1;
+    color: var(--text-main);
+}
+
+.searchBarContainer input::placeholder {
+    color: var(--text-muted);
+}
+
+.searchSpinnerLib {
+    font-size: 12px;
+    color: var(--primary-indigo);
+    position: absolute;
+    right: 14px;
+}
+
+/* Action items bar */
+.libActionBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.tabNavLib {
+    display: flex;
+    gap: 6px;
+}
+
+.tabBtnLib {
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+}
+
+.tabBtnLib:hover {
+    background: var(--bg-active);
+    color: var(--text-main);
+}
+
+.tabBtnLib.active {
+    background: var(--primary-indigo);
+    color: var(--bg-white);
+}
+
+.actionsGroupLib {
+    display: flex;
+    gap: 10px;
+}
+
+.btnCreateLib {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-flat);
+}
+
+.btnCreateLib:hover {
+    background: var(--bg-slate);
+    border-color: var(--border-hover);
+}
+
+.btnCreateLib i {
+    color: var(--primary-indigo);
+    font-size: 12px;
+}
+
+/* Modal overlays configuration */
+.libModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.libModalCard {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: var(--shadow-card);
+}
+
+.libraryReaderCard {
+    position: relative;
+    width: min(760px, calc(100vw - 32px));
+    max-height: min(760px, calc(100dvh - 32px));
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid var(--border-default);
+    border-radius: 18px;
+    background: var(--bg-white);
+    box-shadow: 0 34px 90px rgba(15, 23, 42, 0.22);
+}
+
+.readerCloseBtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    background: var(--bg-white);
+    color: var(--text-sub);
+    cursor: pointer;
+}
+
+.readerHeader {
+    padding-right: 42px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.readerType {
+    display: inline-flex;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--primary-indigo);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.readerHeader h2 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0;
+}
+
+.readerHeader p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.readerBody {
+    color: var(--text-sub);
+    line-height: 1.75;
+    font-size: 14px;
+}
+
+.readerBody h1,
+.readerBody h2,
+.readerBody h3,
+.readerBody strong {
+    color: var(--text-main);
+}
+
+.readerBody pre {
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg-slate);
+    overflow-x: auto;
+}
+
+.libModalCard h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.mField {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.mField label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+}
+
+.mField input,
+.mField textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    background: var(--bg-slate);
+}
+
+.mField textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.mField input:focus,
+.mField textarea:focus {
+    outline: none;
+    border-color: var(--primary-indigo);
+    background: var(--bg-white);
+}
+
+.mButtons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.mConfirmBtn {
+    background: var(--gradient-indigo);
+    color: var(--bg-white);
+    border: none;
+    padding: 11px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+
+.mConfirmBtn:hover {
+    filter: brightness(1.05);
+}
+
+.mCancelBtn {
+    background: var(--bg-slate);
+    border: 1px solid var(--border-default);
+    color: var(--text-sub);
+    padding: 11px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.mCancelBtn:hover {
+    background: var(--bg-active);
+}
+
+/* Timeline Lists Grid */
+.libTimelineGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.sectionGroupLib {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.groupHeaderTitle {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.groupHeaderTitle i {
+    color: var(--primary-indigo);
+}
+
+.noItemsText {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 12px 0;
+}
+
+.cardsGridLib {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.libCard {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 190px;
+    transition: all 0.2s ease;
+}
+
+.libCard:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-premium);
+}
+
+.cardHeaderLib {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cardHeaderLib h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.itemTypePill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: var(--bg-slate);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.cardTextContent {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.tagsRowCard {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tagBadgeLib {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-slate);
+    color: var(--text-sub);
+}
+
+.cardDateLib,
+.cardSizeRow {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.libraryActionRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-default);
+}
+
+.libraryActionRow button {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--border-default);
+    border-radius: 999px;
+    padding: 6px 9px;
+    background: var(--bg-white);
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.libraryActionRow button:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-hover);
+    color: var(--primary-indigo);
+    background: var(--bg-slate);
+    box-shadow: var(--shadow-flat);
+}
+
+.libraryActionRow button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.libraryActionRow button.danger:hover {
+    color: var(--accent-rose);
+    border-color: #fecdd3;
+    background: #fff5f5;
+}
+
+.cardSizeRow {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-default);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.libLoadingPlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+    color: var(--text-muted);
+    gap: 12px;
+}
+
+.loadIconLib {
+    font-size: 24px;
+    color: var(--primary-indigo);
+}
+
+[data-theme="dark"] .searchBarContainer,
+[data-theme="dark"] .btnCreateLib,
+[data-theme="dark"] .libModalCard,
+[data-theme="dark"] .libraryReaderCard,
+[data-theme="dark"] .readerCloseBtn,
+[data-theme="dark"] .libCard,
+[data-theme="dark"] .libraryActionRow button {
+    background: #111827;
+    border-color: #273449;
+}
+
+[data-theme="dark"] .readerType,
+[data-theme="dark"] .itemTypePill {
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+}
+
+[data-theme="dark"] .readerBody pre {
+    background: #0b1120;
+}
+
+[data-theme="dark"] .libraryActionRow button:hover {
+    background: #0b1120;
+    border-color: #475569;
+}
+
+[data-theme="dark"] .libraryActionRow button.danger:hover {
+    background: rgba(127, 29, 29, 0.22);
+    border-color: rgba(248, 113, 113, 0.28);
+}
+
+@media (max-width: 600px) {
+    .libraryWrapperView {
+        padding: 24px 16px;
+    }
+
+    .searchBarContainer {
+        min-width: 100%;
+    }
+
+    .tabNavLib,
+    .actionsGroupLib {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .cardsGridLib {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,422 @@
+.sidebarContainerView {
+    width: 268px;
+    height: 100vh;
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--bg-sidebar) 94%, white), var(--bg-sidebar));
+    border-right: 1px solid var(--border-default);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 12px;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Header branding */
+.sidebarHeaderBrand {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 4px;
+}
+
+.logoGroup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    min-height: 34px;
+}
+
+.iconSaaSBolt {
+    color: var(--primary-indigo);
+    filter: drop-shadow(0 0 4px rgba(79, 70, 229, 0.3));
+}
+
+.logoMainText {
+    font-size: 18px;
+    font-weight: 950;
+    letter-spacing: 0;
+}
+
+.logoMainText span {
+    color: var(--primary-indigo);
+}
+
+.btnNewWorkspace {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent),
+        var(--gradient-indigo);
+    border: 0;
+    width: 100%;
+    min-height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(79, 70, 229, 0.18);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.btnNewWorkspace:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 18px 34px rgba(79, 70, 229, 0.24);
+}
+
+.btnNewWorkspace svg {
+    color: #ffffff;
+}
+
+/* Nav items */
+.sidebarNavItems {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+.sidebarNavBtn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    text-align: left;
+}
+
+.sidebarNavBtn:hover {
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--text-main);
+    transform: translateX(2px);
+}
+
+.sidebarNavBtn.active {
+    background: var(--bg-white);
+    color: var(--primary-indigo);
+    box-shadow: 0 14px 34px rgba(79, 70, 229, 0.1);
+    border: 1px solid var(--border-default);
+}
+
+.sidebarNavBtn.active::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    width: 3px;
+    height: 22px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #4f46e5, #06b6d4);
+}
+
+.sidebarNavBtn.active svg {
+    color: var(--primary-indigo);
+}
+
+.navPillBadge {
+    position: absolute;
+    right: 10px;
+    background: #e0e7ff;
+    color: var(--primary-indigo);
+    font-size: 8px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Lists activities section */
+.activityListContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    min-height: 0;
+}
+
+.sectionListGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.sectionTitleHeader {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    padding: 0 6px 8px;
+    border-bottom: 1px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.sectionTitleHeader i {
+    font-size: 9px;
+}
+
+.threadListUL {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.threadListUL::-webkit-scrollbar {
+    width: 8px;
+}
+
+.threadListUL::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.threadItemLI {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    cursor: pointer;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.threadItemLI:hover {
+    background: rgba(15, 23, 42, 0.04);
+    transform: translateX(2px);
+}
+
+.threadItemLI.active {
+    background: rgba(79, 70, 229, 0.08);
+    border-color: rgba(79, 70, 229, 0.18);
+}
+
+.threadIconLI {
+    color: var(--text-muted);
+    flex: 0 0 auto;
+}
+
+.threadItemLI.active .threadIconLI {
+    color: var(--text-main);
+}
+
+.threadText {
+    flex: 1;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.threadItemLI.active .threadText {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.itemActions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.threadItemLI:hover .itemActions {
+    opacity: 0.6;
+}
+
+.itemActions:hover {
+    opacity: 1 !important;
+}
+
+.btnAction {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.btnAction:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-hover);
+}
+
+.btnAction svg {
+    color: var(--text-muted);
+}
+
+.btnAction:hover svg {
+    color: var(--text-main);
+}
+
+.btnAction.delete:hover svg {
+    color: var(--accent-rose);
+}
+
+.pinned-color {
+    color: var(--primary-indigo) !important;
+}
+
+.fav-color {
+    color: var(--accent-amber) !important;
+}
+
+.historyStateIcon {
+    flex: 0 0 auto;
+    opacity: 0.85;
+}
+
+.emptyNoticeSidebar {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 16px 0;
+}
+
+/* Bottom Profile details */
+.sidebarFooterProfile {
+    border-top: 1px solid var(--border-default);
+    padding-top: 14px;
+}
+
+.profileInfoBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    box-shadow: var(--shadow-flat);
+}
+
+.avatarCircle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-indigo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg-white);
+}
+
+.profileDetails {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.pNameText {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pPlanText {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.logoutTriggerBtn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.logoutTriggerBtn svg {
+    color: var(--text-muted);
+    transition: var(--transition-fast);
+}
+
+.logoutTriggerBtn:hover svg {
+    color: var(--accent-rose);
+}
+
+[data-theme="dark"] .sidebarNavBtn:hover,
+[data-theme="dark"] .threadItemLI:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .sidebarNavBtn.active,
+[data-theme="dark"] .profileInfoBox,
+[data-theme="dark"] .btnAction {
+    background: #111827;
+    border-color: #273449;
+}
+
+[data-theme="dark"] .threadListUL {
+    scrollbar-color: #475569 transparent;
+}
+
+[data-theme="dark"] .threadListUL::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+@media (max-width: 860px) {
+    .sidebarContainerView {
+        width: 100%;
+        height: auto;
+        padding: 12px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-default);
+    }
+
+    .sidebarHeaderBrand {
+        margin-bottom: 12px;
+        grid-template-columns: auto 132px;
+        align-items: center;
+    }
+
+    .sidebarNavItems {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 0;
+    }
+
+    .sidebarNavBtn {
+        justify-content: center;
+        padding: 10px 8px;
+    }
+
+    .sidebarNavBtn span:not(.navPillBadge),
+    .activityListContainer,
+    .sidebarFooterProfile {
+        display: none;
+    }
+}

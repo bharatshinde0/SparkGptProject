@@ -1,0 +1,667 @@
+.dashboardWrapperView {
+    padding: 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.dashboardHeaderView {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.dbTitleMain {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.dbSubtitleMain {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.dbPlanIndicator {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 0;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-flat);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dbPlanIndicator:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+    border-color: var(--border-hover);
+}
+
+.dbPlanIndicator svg {
+    color: currentColor;
+}
+
+.dbPlanIndicator.free {
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    color: #334155;
+}
+
+.dbPlanIndicator.medium {
+    background: linear-gradient(135deg, #eef2ff, #ecfeff);
+    color: var(--primary-indigo);
+}
+
+.dbPlanIndicator.pro {
+    background: linear-gradient(135deg, #fef3c7, #fff7ed);
+    color: var(--accent-amber);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* Metrics Row styling */
+.dbMetricsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.dbMetricCard {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
+}
+
+.dbCardLabel {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: block;
+}
+
+.capUsageDetails {
+    margin-bottom: 14px;
+}
+
+.numericCount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.numericCount .used {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -1px;
+}
+
+.numericCount .slash {
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+.numericCount .total {
+    font-size: 20px;
+    color: var(--text-sub);
+    font-weight: 700;
+}
+
+.capUsageDetails .descText,
+.billingOverview .paymentProcessorLabel {
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 4px;
+    display: block;
+}
+
+.progressBarWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progressBarTrack {
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    background: var(--gradient-indigo);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+.progressBarPercent {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-indigo);
+    align-self: flex-end;
+}
+
+.unlimitedNotice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-amber);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.billingOverview {
+    margin-bottom: 14px;
+}
+
+.billingStatusText {
+    display: flex;
+    flex-direction: column;
+}
+
+.statusVal {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent-emerald);
+}
+
+.statusDate {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+.dbUpgradeBtnAction {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--gradient-gold);
+    color: var(--bg-white);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dbUpgradeBtnAction:hover {
+    filter: brightness(1.05);
+}
+
+.dbClusterDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detailFieldRow {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.detailFieldRow span:first-child {
+    color: var(--text-sub);
+}
+
+.detailFieldRow .val {
+    font-weight: 700;
+}
+
+.c-indigo {
+    color: var(--primary-indigo);
+}
+
+/* Split content layouts */
+.dbMainLayoutGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+.dbContentBlock {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.blockHeader {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-default);
+    background: #fafafa;
+}
+
+.blockHeader h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.blockBody {
+    padding: 10px;
+}
+
+.emptyBlockState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.blockEmptyIcon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+}
+
+.emptyBlockState p {
+    font-size: 12px;
+    max-width: 260px;
+}
+
+.recentThreadsList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.recentThreadRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.recentThreadRow:hover:not(.noHover) {
+    background: var(--bg-slate);
+}
+
+.rowLeft {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.chatIconRow {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.invoiceIconRow {
+    color: var(--primary-indigo);
+    font-size: 14px;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.titleText {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.categoryBadgeRow {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.rowDate {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.invoiceStatusBadge {
+    font-size: 8px;
+    font-weight: 800;
+    color: var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-top: 2px;
+}
+
+.rowRightText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.rowRightText .amt {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.rowRightText .date {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+/* Pricing grid */
+.dashboardPricingSection {
+    margin-top: 24px;
+}
+
+.pricingSectionHeader {
+    max-width: 680px;
+    margin: 0 auto 22px;
+    text-align: center;
+}
+
+.pricingSectionHeader > span {
+    display: inline-flex;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--primary-indigo);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.dpSectionTitle {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: 0;
+}
+
+.pricingSectionHeader p {
+    color: var(--text-sub);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.planValueStrip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.planValueStrip div {
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: 14px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-flat);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.planValueStrip div:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-soft);
+}
+
+.planValueStrip strong,
+.planValueStrip span {
+    display: block;
+}
+
+.planValueStrip strong {
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.planValueStrip span {
+    margin-top: 4px;
+    color: var(--text-sub);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.dpPlansGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.dpPlanCard {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.2s ease;
+}
+
+.dpPlanCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-premium);
+}
+
+.dpPlanCard.active {
+    border-color: var(--primary-indigo);
+    box-shadow: var(--shadow-premium);
+}
+
+.currentIndicatorBadge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: #e0e7ff;
+    color: var(--primary-indigo);
+    border-radius: var(--radius-sm);
+}
+
+.currentIndicatorBadge.gold {
+    background: #fef3c7;
+    color: var(--accent-amber);
+}
+
+.dpPlanCard h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.dpPlanCard .desc {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+    line-height: 1.4;
+    min-height: 34px;
+}
+
+.dpPlanCard .price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.dpPlanCard .price span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.dpFeaturesList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+[data-theme="dark"] .dbMetricCard,
+[data-theme="dark"] .dbContentBlock,
+[data-theme="dark"] .dpPlanCard,
+[data-theme="dark"] .planValueStrip div {
+    background: #111827;
+    border-color: #273449;
+}
+
+[data-theme="dark"] .pricingSectionHeader > span {
+    background: rgba(99, 102, 241, 0.18);
+    color: #c7d2fe;
+}
+
+[data-theme="dark"] .blockHeader,
+[data-theme="dark"] .progressBarTrack {
+    background: #0b1120;
+}
+
+[data-theme="dark"] .dpPlanCard.active {
+    border-color: #6366f1;
+}
+
+[data-theme="dark"] .roleValBadge,
+[data-theme="dark"] .currentIndicatorBadge {
+    background: rgba(79, 70, 229, 0.18);
+}
+
+[data-theme="dark"] .dbPlanIndicator {
+    border-color: #334155;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .dbPlanIndicator.free {
+    background: linear-gradient(135deg, rgba(100, 116, 139, 0.24), rgba(15, 23, 42, 0.9));
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .dbPlanIndicator.medium {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(6, 182, 212, 0.12));
+    color: #c7d2fe;
+}
+
+[data-theme="dark"] .dbPlanIndicator.pro {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(249, 115, 22, 0.12));
+    color: #fde68a;
+}
+
+.dpFeaturesList li {
+    font-size: 12px;
+    color: var(--text-sub);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dpFeaturesList li::before {
+    content: '✔';
+    color: var(--accent-emerald);
+    font-size: 10px;
+}
+
+.dpCardUpgradeBtn {
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--gradient-indigo);
+    color: var(--bg-white);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+    transition: all 0.2s ease;
+}
+
+.dpCardUpgradeBtn:hover:not(:disabled) {
+    filter: brightness(1.05);
+}
+
+.dpCardUpgradeBtn.pro {
+    background: var(--gradient-gold);
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+}
+
+.dpCardUpgradeBtn.secondary {
+    background: var(--bg-slate);
+    color: var(--text-sub);
+    border: 1px solid var(--border-default);
+    box-shadow: none;
+}
+
+.dpCardUpgradeBtn.secondary:hover {
+    background: #e2e8f0;
+}
+
+.dpCardUpgradeBtn.disabled {
+    background: #f1f5f9;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (max-width: 800px) {
+    .dbMetricsGrid,
+    .dbMainLayoutGrid,
+    .dpPlansGrid,
+    .planValueStrip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-height: 820px) and (min-width: 801px) {
+    .dpPlanCard {
+        padding: 20px;
+    }
+
+    .dpPlanCard .desc,
+    .dpFeaturesList {
+        margin-bottom: 14px;
+    }
+}

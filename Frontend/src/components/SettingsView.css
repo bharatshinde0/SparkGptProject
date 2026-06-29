@@ -1,0 +1,500 @@
+.settingsWrapperView {
+    padding: 36px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.settingsHeaderView {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.setMainTitle {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.setMainSubtitle {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+/* Grid configurations */
+.setGridLayout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 24px;
+}
+
+.setCard {
+    background: var(--bg-white);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+}
+
+.setCard.fullWidthCard {
+    grid-column: 1 / -1;
+}
+
+.setCardTitle {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.setCardTitle i {
+    color: var(--primary-indigo);
+    font-size: 13px;
+}
+
+.setForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.setField {
+    display: flex;
+    flex-direction: column;
+}
+
+.setField label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+}
+
+.setField input {
+    padding: 10px 12px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--bg-slate);
+    font-size: 13px;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.setField input:focus:not(:disabled) {
+    outline: none;
+    border-color: var(--primary-indigo);
+    background: var(--bg-white);
+}
+
+.setField input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.setHelperText {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.setSubmitBtn {
+    background: var(--gradient-indigo);
+    color: var(--bg-white);
+    border: none;
+    padding: 11px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.setSubmitBtn:hover {
+    filter: brightness(1.05);
+}
+
+/* Billing specific settings */
+.setBillingInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+}
+
+.billingPlanHero {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--bg-slate), var(--bg-white));
+}
+
+.billingIcon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eef2ff;
+    color: var(--primary-indigo);
+}
+
+.billingIcon.pro {
+    background: #fef3c7;
+    color: var(--accent-amber);
+}
+
+.billingPlanHero .billingEyebrow {
+    display: block;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.billingPlanHero strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.billingPlanHero p {
+    margin-top: 3px;
+    color: var(--text-sub);
+    font-size: 12px;
+}
+
+.billingDetailGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.billingDetailGrid div {
+    min-height: 82px;
+    display: grid;
+    gap: 4px;
+    align-content: center;
+    padding: 12px;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    background: var(--bg-slate);
+}
+
+.billingDetailGrid svg {
+    color: var(--primary-indigo);
+}
+
+.billingDetailGrid span {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.billingDetailGrid strong {
+    color: var(--text-main);
+    font-size: 12px;
+}
+
+.billingActionDesc p {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.billingBenefitList {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.billingBenefitList span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    background: var(--bg-slate);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.billingBenefitList i {
+    color: var(--primary-indigo);
+    font-size: 11px;
+}
+
+.setBillingBtn {
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--gradient-indigo);
+    color: var(--bg-white);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+
+.setBillingBtn.secondary {
+    background: var(--bg-slate);
+    color: var(--text-sub);
+    border: 1px solid var(--border-default);
+    box-shadow: none;
+}
+
+.setBillingBtn.secondary:hover {
+    background: #e2e8f0;
+}
+
+.setBillingBtn.cancel {
+    background: transparent;
+    border: 1px solid #fee2e2;
+    color: #ef4444;
+    box-shadow: none;
+}
+
+.setBillingBtn.cancel:hover {
+    background: #fff5f5;
+}
+
+.doubleBtnRowSettings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Switches Set */
+.setTogglesList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+}
+
+.toggleOptionSettings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggleOptionSettings .meta {
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+}
+
+.toggleOptionSettings .lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.toggleOptionSettings .sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+.themeSegmentControl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    min-width: 138px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background: var(--bg-slate);
+}
+
+.themeSegmentControl button {
+    border: 0;
+    border-radius: 5px;
+    padding: 7px 10px;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.themeSegmentControl button.active {
+    background: var(--bg-white);
+    color: var(--primary-indigo);
+    box-shadow: var(--shadow-flat);
+}
+
+.switchSet {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.switchSet input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.sliderSet {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 99px;
+}
+
+.sliderSet:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--bg-white);
+    transition: 0.2s;
+    border-radius: 50%;
+}
+
+input:checked + .sliderSet {
+    background-color: var(--primary-indigo);
+}
+
+input:checked + .sliderSet:before {
+    transform: translateX(16px);
+}
+
+/* Logout action at footer settings */
+.logoutFooterRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logoutFooterRow p {
+    font-size: 12px;
+    color: var(--text-sub);
+    max-width: 460px;
+    line-height: 1.5;
+}
+
+.settingsLogoutTriggerBtn {
+    background: transparent;
+    border: 1px solid #fee2e2;
+    color: #ef4444;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.settingsLogoutTriggerBtn:hover {
+    background: #fff5f5;
+}
+
+/* Alerts box */
+.setAlertBox {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+}
+
+.setAlertBox.success {
+    background: #ecfdf5;
+    border: 1px solid #d1fae5;
+    color: #10b981;
+}
+
+.setAlertBox.error {
+    background: #fff5f5;
+    border: 1px solid #fee2e2;
+    color: #ef4444;
+}
+
+[data-theme="dark"] .setCard,
+[data-theme="dark"] .setField input,
+[data-theme="dark"] .themeSegmentControl,
+[data-theme="dark"] .themeSegmentControl button.active,
+[data-theme="dark"] .billingPlanHero,
+[data-theme="dark"] .billingDetailGrid div,
+[data-theme="dark"] .billingBenefitList span {
+    background-color: #111827;
+    border-color: #273449;
+}
+
+[data-theme="dark"] .billingPlanHero {
+    background: linear-gradient(135deg, #0f172a, #111827);
+}
+
+[data-theme="dark"] .billingIcon {
+    background: rgba(79, 70, 229, 0.18);
+}
+
+@media (max-width: 800px) {
+    .setGridLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    .billingDetailGrid,
+    .doubleBtnRowSettings {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .settingsWrapperView {
+        padding: 24px;
+    }
+
+    .toggleOptionSettings {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .toggleOptionSettings .meta {
+        max-width: 100%;
+    }
+}

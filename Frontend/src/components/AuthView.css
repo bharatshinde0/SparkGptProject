@@ -1,0 +1,714 @@
+.authShell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(115deg, rgba(79, 70, 229, 0.07), transparent 36%),
+        linear-gradient(245deg, rgba(6, 182, 212, 0.08), transparent 40%),
+        linear-gradient(135deg, #f8fafc 0%, #ffffff 42%, #ecfeff 100%);
+}
+
+.authShell::before,
+.authShell::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgba(79, 70, 229, 0.12);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(6, 182, 212, 0.08));
+    transform: rotate(12deg);
+}
+
+.authShell::before {
+    width: 210px;
+    height: 112px;
+    right: 8%;
+    top: 8%;
+    border-radius: 22px;
+}
+
+.authShell::after {
+    width: 160px;
+    height: 86px;
+    left: 8%;
+    bottom: 10%;
+    border-radius: 18px;
+}
+
+.authStoryPanel,
+.authActionPanel {
+    padding: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.authStoryPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+    border-right: 1px solid rgba(203, 213, 225, 0.72);
+}
+
+.authBrandRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brandMark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: #ffffff;
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.2);
+}
+
+.authBrandRow strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 950;
+    letter-spacing: 0;
+}
+
+.authBrandRow span,
+.storyContent p,
+.featureStrip span,
+.formHeading p,
+.planCard li,
+.productPreview span {
+    color: #64748b;
+}
+
+.storyContent {
+    max-width: 660px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #dbeafe;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.storyContent h1 {
+    max-width: 690px;
+    font-size: clamp(40px, 4.8vw, 64px);
+    line-height: 1;
+    letter-spacing: 0;
+    margin-bottom: 18px;
+}
+
+.storyContent p {
+    max-width: 590px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.trustRail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.trustRail span {
+    min-height: 78px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.78);
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 850;
+    line-height: 1.35;
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.06);
+}
+
+.trustRail span svg {
+    flex: 0 0 auto;
+    color: #4f46e5;
+    margin-top: 1px;
+}
+
+.productPreview {
+    max-width: 720px;
+    padding: 20px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.09);
+    backdrop-filter: blur(18px);
+}
+
+.previewTopbar,
+.previewList div,
+.statusLine,
+.labelRow {
+    display: flex;
+    align-items: center;
+}
+
+.previewTopbar {
+    justify-content: space-between;
+    padding: 2px 2px 14px;
+    font-weight: 800;
+}
+
+.previewGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.previewMetric {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.previewMetric strong {
+    display: block;
+    margin: 8px 0;
+    font-size: 24px;
+}
+
+.metricTrack {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #eef2ff;
+}
+
+.metricTrack i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.statusLine {
+    gap: 6px;
+    color: #059669;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.previewList {
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+}
+
+.previewList div {
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.featureStrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.featureCardGrid {
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.featureCard {
+    padding: 18px;
+    border: 1px solid rgba(226, 232, 240, 0.94);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.055);
+}
+
+.featureCard svg {
+    color: #4f46e5;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 12px;
+    background: #eef2ff;
+}
+
+.featureCard strong {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 13px;
+}
+
+.featureCard p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.featureStrip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.authActionPanel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    overflow-y: auto;
+}
+
+.authCard {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 28px 78px rgba(15, 23, 42, 0.1);
+}
+
+.switchAuthButton,
+.planCard {
+    cursor: pointer;
+}
+
+.authNotice {
+    padding: 11px 13px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.authNotice.error {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.authNotice.success {
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #047857;
+}
+
+.authForm {
+    display: grid;
+    gap: 15px;
+}
+
+.formHeading {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.formHeading svg {
+    color: #4f46e5;
+}
+
+.formHeading h2 {
+    font-size: 25px;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+
+.formHeading p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.authForm label {
+    display: grid;
+    gap: 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.labelRow {
+    justify-content: space-between;
+}
+
+.labelRow button {
+    border: 0;
+    background: transparent;
+    color: #4f46e5;
+    font-weight: 800;
+}
+
+.authForm input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0 14px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    caret-color: #4f46e5;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.authForm input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+.authForm input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.11);
+}
+
+.primaryAuthButton {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: #ffffff;
+    font-weight: 900;
+    box-shadow: 0 16px 34px rgba(79, 70, 229, 0.23);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.primaryAuthButton:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 20px 44px rgba(79, 70, 229, 0.3);
+}
+
+.primaryAuthButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.68;
+}
+
+.primaryAuthButton svg {
+    color: #ffffff;
+}
+
+.switchAuthButton {
+    border: 0;
+    background: transparent;
+    color: #4f46e5;
+    font-weight: 800;
+}
+
+.authDivider {
+    display: grid;
+    place-items: center;
+    position: relative;
+    margin: 20px 0;
+}
+
+.authDivider::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.authDivider span {
+    position: relative;
+    padding: 0 10px;
+    background: #ffffff;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.googleSlot {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+}
+
+.googleConfigNotice {
+    display: none;
+}
+
+.pricingPanel {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.planCard {
+    position: relative;
+    min-height: 190px;
+    text-align: left;
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.planCard:hover {
+    transform: translateY(-3px);
+    border-color: #a5b4fc;
+    box-shadow: 0 20px 44px rgba(79, 70, 229, 0.12);
+}
+
+.planCard.featured {
+    border-color: #4f46e5;
+    background: linear-gradient(180deg, #ffffff, #eef2ff);
+    padding-top: 50px;
+}
+
+.planBadge {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 74px;
+    text-align: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fff7ed, #fef3c7);
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.14);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    pointer-events: none;
+}
+
+.planCard:hover .planBadge {
+    transform: translateX(-50%) translateY(-1px);
+    box-shadow: 0 14px 28px rgba(245, 158, 11, 0.2);
+}
+
+.planCard > span:not(.planBadge) {
+    display: block;
+    color: #0f172a;
+    font-weight: 900;
+}
+
+.planCard strong {
+    display: block;
+    margin: 10px 0 12px;
+    font-size: 28px;
+}
+
+.planCard small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.planCard ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.planCard li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.planCard li svg {
+    color: #059669;
+}
+
+[data-theme="dark"] .authShell {
+    background:
+        linear-gradient(115deg, rgba(79, 70, 229, 0.14), transparent 36%),
+        linear-gradient(245deg, rgba(6, 182, 212, 0.1), transparent 40%),
+        linear-gradient(135deg, #090f1c 0%, #0f172a 48%, #082f49 100%);
+}
+
+[data-theme="dark"] .authStoryPanel {
+    border-color: #273449;
+}
+
+[data-theme="dark"] .authCard,
+[data-theme="dark"] .productPreview,
+[data-theme="dark"] .previewMetric,
+[data-theme="dark"] .planCard,
+[data-theme="dark"] .trustRail span,
+[data-theme="dark"] .featureStrip span {
+    background: rgba(17, 24, 39, 0.88);
+    border-color: #273449;
+}
+
+[data-theme="dark"] .authCard {
+    box-shadow: 0 30px 86px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .featureCard {
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.94));
+    border-color: #334155;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] .trustRail span {
+    color: #e2e8f0;
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.9));
+    border-color: #334155;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .featureCard svg {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.16);
+}
+
+[data-theme="dark"] .trustRail span svg {
+    color: #a5b4fc;
+}
+
+[data-theme="dark"] .previewList div,
+[data-theme="dark"] .authForm input {
+    background: #0b1120;
+    border-color: #273449;
+    color: #f8fafc;
+    caret-color: #67e8f9;
+}
+
+[data-theme="dark"] .authForm input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+[data-theme="dark"] .authForm input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .authForm input:-webkit-autofill,
+[data-theme="dark"] .authForm input:-webkit-autofill:hover,
+[data-theme="dark"] .authForm input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f8fafc;
+    caret-color: #67e8f9;
+    box-shadow: 0 0 0 1000px #0b1120 inset;
+}
+
+[data-theme="dark"] .storyContent p,
+[data-theme="dark"] .featureCard p,
+[data-theme="dark"] .authBrandRow span,
+[data-theme="dark"] .planCard li,
+[data-theme="dark"] .productPreview span {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .featureCard strong,
+[data-theme="dark"] .authBrandRow strong,
+[data-theme="dark"] .formHeading h2 {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .planCard > span:not(.planBadge),
+[data-theme="dark"] .authForm label {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .planCard.featured {
+    background: linear-gradient(180deg, rgba(79, 70, 229, 0.18), rgba(17, 24, 39, 0.92));
+    border-color: rgba(129, 140, 248, 0.7);
+}
+
+[data-theme="dark"] .planBadge {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(79, 70, 229, 0.28));
+    border-color: rgba(245, 158, 11, 0.36);
+    color: #fde68a;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 1100px) {
+    .authShell {
+        grid-template-columns: 1fr;
+    }
+
+    .authStoryPanel {
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+}
+
+@media (max-width: 720px) {
+    .authStoryPanel,
+    .authActionPanel {
+        padding: 24px;
+    }
+
+    .previewGrid,
+    .pricingPanel,
+    .featureCardGrid,
+    .trustRail {
+        grid-template-columns: 1fr;
+    }
+
+    .authCard {
+        padding: 18px;
+    }
+
+    .storyContent h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-height: 820px) and (min-width: 1101px) {
+    .authStoryPanel,
+    .authActionPanel {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .featureCardGrid {
+        display: none;
+    }
+
+    .planCard {
+        min-height: 168px;
+        padding: 15px;
+    }
+
+    .planCard.featured {
+        padding-top: 44px;
+    }
+}
