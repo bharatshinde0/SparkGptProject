@@ -11,7 +11,7 @@ import {
     updateProfile,
     changePassword,
 } from "../controllers/authController.js";
-import { protect } from "../middleware/auth.js";
+import { optionalProtect, protect } from "../middleware/auth.js";
 import rateLimit from "express-rate-limit";
 
 const router = express.Router();
@@ -30,7 +30,7 @@ router.post("/forgot-password", authLimiter, forgotPassword);
 router.post("/reset-password", authLimiter, resetPassword);
 router.post("/google", authLimiter, googleSSO);
 router.get("/capabilities", getAuthCapabilities);
-router.get("/me", protect, getMe);
+router.get("/me", optionalProtect, getMe);
 router.put("/profile", protect, updateProfile);
 router.put("/password", protect, changePassword);
 

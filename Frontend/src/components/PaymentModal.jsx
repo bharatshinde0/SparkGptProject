@@ -38,7 +38,7 @@ function PaymentModal({ plan, onClose }) {
                         razorpayConfigured: data.razorpayConfigured,
                     });
                 }
-            } catch (err) {
+            } catch {
                 if (alive) {
                     setError("Payment configuration could not be loaded. Please try again.");
                 }

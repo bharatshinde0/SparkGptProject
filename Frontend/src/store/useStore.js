@@ -5,6 +5,30 @@ const apiFetch = (url, options = {}) => fetch(url, { credentials: "include", ...
 let activeChatAbortController = null;
 let activeTypingInterval = null;
 
+const readJson = async (response) => {
+    try {
+        return await response.json();
+    } catch {
+        return {};
+    }
+};
+
+const resetAuthenticatedState = (set) => {
+    set({
+        user: null,
+        authLoading: false,
+        activeTab: "chat",
+        allChats: [],
+        currentChatId: null,
+        messages: [],
+        libraryPrompts: [],
+        libraryNotes: [],
+        libraryDocs: [],
+        searchQuery: "",
+        searchResults: { chats: [], prompts: [], notes: [], documents: [] },
+    });
+};
+
 const clearTypingInterval = () => {
     if (activeTypingInterval) {
         clearInterval(activeTypingInterval);
@@ -56,15 +80,15 @@ const useStore = create((set, get) => ({
             const res = await apiFetch(`${API_BASE}/auth/me`, {
                 headers: { "Content-Type": "application/json" },
             });
-            const data = await res.json();
-            if (data.success) {
+            const data = await readJson(res);
+            if (res.ok && data.success && data.authenticated && data.user) {
                 set({ user: data.user });
             } else {
-                set({ user: null });
+                resetAuthenticatedState(set);
             }
         } catch (err) {
             console.error("Auth verify failed:", err);
-            set({ user: null });
+            resetAuthenticatedState(set);
         } finally {
             set({ authLoading: false });
         }
@@ -93,9 +117,15 @@ const useStore = create((set, get) => ({
 
     // Fetch conversation thread activities
     fetchChats: async () => {
+        if (!get().user) return;
+
         try {
             const res = await apiFetch(`${API_BASE}/chat`);
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ allChats: data.data });
             }
@@ -115,7 +145,11 @@ const useStore = create((set, get) => ({
         set({ chatLoading: true });
         try {
             const res = await apiFetch(`${API_BASE}/chat/${chatId}`);
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({
                     currentChatId: chatId,
@@ -152,7 +186,11 @@ const useStore = create((set, get) => ({
     deleteChat: async (chatId) => {
         try {
             const res = await apiFetch(`${API_BASE}/chat/${chatId}`, { method: "DELETE" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set((state) => ({
                     allChats: state.allChats.filter(c => c._id !== chatId),
@@ -176,7 +214,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set((state) => ({
                     allChats: state.allChats.map(c => c._id === chatId ? { ...c, title } : c)
@@ -191,7 +233,11 @@ const useStore = create((set, get) => ({
     togglePin: async (chatId) => {
         try {
             const res = await apiFetch(`${API_BASE}/chat/${chatId}/pin`, { method: "PUT" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set((state) => ({
                     allChats: state.allChats.map(c => c._id === chatId ? { ...c, pinned: data.data.pinned } : c)
@@ -206,7 +252,11 @@ const useStore = create((set, get) => ({
     toggleFavorite: async (chatId) => {
         try {
             const res = await apiFetch(`${API_BASE}/chat/${chatId}/favorite`, { method: "PUT" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set((state) => ({
                     allChats: state.allChats.map(c => c._id === chatId ? { ...c, favorite: data.data.favorite } : c)
@@ -249,11 +299,15 @@ const useStore = create((set, get) => ({
                 signal: activeChatAbortController.signal,
             });
 
-            const data = await res.json();
+            const data = await readJson(res);
 
             if (!res.ok) {
                 // Remove loading spinner
                 set((state) => ({ messages: state.messages.slice(0, -1) }));
+                if (res.status === 401) {
+                    resetAuthenticatedState(set);
+                    return { error: "Session expired. Please sign in again." };
+                }
                 if (res.status === 403 && data.limitExceeded) {
                     return { error: data.message, limitExceeded: true };
                 }
@@ -349,7 +403,11 @@ const useStore = create((set, get) => ({
         set({ libraryLoading: true });
         try {
             const res = await apiFetch(`${API_BASE}/library`);
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({
                     libraryPrompts: data.data.savedPrompts || [],
@@ -372,7 +430,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title, content, tags })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryPrompts: data.data });
             }
@@ -385,7 +447,11 @@ const useStore = create((set, get) => ({
     deletePrompt: async (promptId) => {
         try {
             const res = await apiFetch(`${API_BASE}/library/prompt/${promptId}`, { method: "DELETE" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryPrompts: data.data });
             }
@@ -401,7 +467,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title, content, tags })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryPrompts: data.data });
             }
@@ -418,7 +488,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ noteId, title, content })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryNotes: data.data });
             }
@@ -431,7 +505,11 @@ const useStore = create((set, get) => ({
     deleteNote: async (noteId) => {
         try {
             const res = await apiFetch(`${API_BASE}/library/note/${noteId}`, { method: "DELETE" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryNotes: data.data });
             }
@@ -448,7 +526,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title, content, size })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryDocs: data.data });
             }
@@ -461,7 +543,11 @@ const useStore = create((set, get) => ({
     deleteDocument: async (docId) => {
         try {
             const res = await apiFetch(`${API_BASE}/library/document/${docId}`, { method: "DELETE" });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryDocs: data.data });
             }
@@ -477,7 +563,11 @@ const useStore = create((set, get) => ({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ title, content, size })
             });
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ libraryDocs: data.data });
             }
@@ -499,7 +589,11 @@ const useStore = create((set, get) => ({
         set({ searchQuery: query, searchLoading: true });
         try {
             const res = await apiFetch(`${API_BASE}/search?query=${encodeURIComponent(query)}`);
-            const data = await res.json();
+            const data = await readJson(res);
+            if (res.status === 401) {
+                resetAuthenticatedState(set);
+                return;
+            }
             if (data.success) {
                 set({ searchResults: data.results });
             }

@@ -24,11 +24,13 @@ export const generateRefreshToken = (id) => {
     });
 };
 
+const cookieSameSite = (process.env.COOKIE_SAMESITE || (process.env.NODE_ENV === "production" ? "none" : "lax")).toLowerCase();
+
 // Secure Cookie settings
 export const cookieOptions = {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production" || cookieSameSite === "none",
+    sameSite: cookieSameSite,
 };
 
 export const PLAN_LIMITS = {
@@ -84,6 +86,47 @@ export const protect = async (req, res, next) => {
     }
 };
 
+export const optionalProtect = async (req, res, next) => {
+    let token = req.cookies?.accessToken;
+
+    if (!token && req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+        token = req.headers.authorization.split(" ")[1];
+    }
+
+    if (!token && !req.cookies?.refreshToken) {
+        req.user = null;
+        return next();
+    }
+
+    if (!token) {
+        return handleOptionalSilentRefresh(req, res, next);
+    }
+
+    try {
+        const decoded = jwt.verify(token, requireSecret("JWT_SECRET", "dev_jwt_secret_spark_change_me"));
+        let user = await User.findById(decoded.id).select("-password");
+
+        if (!user) {
+            req.user = null;
+            return next();
+        }
+
+        user = await normalizePlanIfExpired(user);
+
+        req.user = user;
+        return next();
+    } catch (error) {
+        if (error.name === "TokenExpiredError") {
+            return handleOptionalSilentRefresh(req, res, next);
+        }
+
+        res.clearCookie("accessToken", cookieOptions);
+        res.clearCookie("refreshToken", cookieOptions);
+        req.user = null;
+        return next();
+    }
+};
+
 // Handle silent token refresh via HTTPOnly cookies
 const handleSilentRefresh = async (req, res, next) => {
     const refreshToken = req.cookies?.refreshToken;
@@ -118,6 +161,48 @@ const handleSilentRefresh = async (req, res, next) => {
     } catch (err) {
         console.error("Refresh token rotation error:", err);
         return res.status(401).json({ success: false, message: "Session validation failed" });
+    }
+};
+
+const handleOptionalSilentRefresh = async (req, res, next) => {
+    const refreshToken = req.cookies?.refreshToken;
+
+    if (!refreshToken) {
+        req.user = null;
+        return next();
+    }
+
+    try {
+        const decoded = jwt.verify(refreshToken, requireSecret("REFRESH_SECRET", "dev_refresh_secret_spark_change_me"));
+        const savedSession = await Session.findOne({ userId: decoded.id, refreshToken });
+
+        if (!savedSession) {
+            res.clearCookie("accessToken", cookieOptions);
+            res.clearCookie("refreshToken", cookieOptions);
+            req.user = null;
+            return next();
+        }
+
+        let user = await User.findById(decoded.id).select("-password");
+        if (!user) {
+            res.clearCookie("accessToken", cookieOptions);
+            res.clearCookie("refreshToken", cookieOptions);
+            req.user = null;
+            return next();
+        }
+
+        user = await normalizePlanIfExpired(user);
+
+        const newAccessToken = generateAccessToken(user._id);
+        res.cookie("accessToken", newAccessToken, { ...cookieOptions, maxAge: 15 * 60 * 1000 });
+
+        req.user = user;
+        return next();
+    } catch (err) {
+        res.clearCookie("accessToken", cookieOptions);
+        res.clearCookie("refreshToken", cookieOptions);
+        req.user = null;
+        return next();
     }
 };
 

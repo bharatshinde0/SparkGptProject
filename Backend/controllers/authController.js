@@ -10,6 +10,19 @@ import { sendEmail, isEmailConfigured } from "../services/emailService.js";
 
 const generateResetCode = () => crypto.randomInt(100000, 999999).toString();
 
+const isConfiguredValue = (value) => {
+    if (!value) return false;
+
+    const normalized = value.trim().toLowerCase();
+    return ![
+        "your_google_oauth_web_client_id.apps.googleusercontent.com",
+        "replace_with_google_client_id",
+        "google_client_id",
+    ].includes(normalized) && !normalized.includes("your_") && !normalized.includes("replace_");
+};
+
+const isGoogleOAuthConfigured = () => isConfiguredValue(process.env.GOOGLE_CLIENT_ID);
+
 /* =========================================================
    EMAIL/PASSWORD REGISTRATION
    ========================================================= */
@@ -259,6 +272,10 @@ export const resetPassword = async (req, res) => {
 export const googleSSO = async (req, res) => {
     const { credential } = req.body;
 
+    if (!isGoogleOAuthConfigured()) {
+        return res.status(503).json({ success: false, message: "Google OAuth is not configured for this deployment" });
+    }
+
     if (!credential) {
         return res.status(400).json({ success: false, message: "Google OAuth credential is required" });
     }
@@ -273,7 +290,7 @@ export const googleSSO = async (req, res) => {
             return res.status(401).json({ success: false, message: "Google credential verification failed" });
         }
 
-        if (process.env.GOOGLE_CLIENT_ID && profile.aud !== process.env.GOOGLE_CLIENT_ID) {
+        if (profile.aud !== process.env.GOOGLE_CLIENT_ID) {
             return res.status(401).json({ success: false, message: "Google OAuth audience mismatch" });
         }
 
@@ -342,8 +359,17 @@ export const googleSSO = async (req, res) => {
    ========================================================= */
 export const getMe = async (req, res) => {
     try {
+        if (!req.user) {
+            return res.status(200).json({
+                success: true,
+                authenticated: false,
+                user: null,
+            });
+        }
+
         return res.status(200).json({
             success: true,
+            authenticated: true,
             user: {
                 _id: req.user._id,
                 name: req.user.name,
@@ -368,7 +394,7 @@ export const getAuthCapabilities = async (req, res) => {
     return res.status(200).json({
         success: true,
         capabilities: {
-            googleOAuth: Boolean(process.env.GOOGLE_CLIENT_ID),
+            googleOAuth: isGoogleOAuthConfigured(),
             passwordAuth: true,
         },
     });

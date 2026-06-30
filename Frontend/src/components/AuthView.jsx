@@ -19,7 +19,25 @@ import useStore from "../store/useStore.js";
 import "./AuthView.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || "").trim();
+
+const readJson = async (response) => {
+    try {
+        return await response.json();
+    } catch {
+        return {};
+    }
+};
+
+const isUsableGoogleClientId = (clientId) => {
+    const normalized = clientId.toLowerCase();
+
+    return Boolean(clientId)
+        && clientId.endsWith(".apps.googleusercontent.com")
+        && !normalized.includes("your_")
+        && !normalized.includes("replace_")
+        && normalized !== "google_client_id";
+};
 
 const plans = [
     {
@@ -58,6 +76,7 @@ function AuthView() {
     const [error, setError] = useState("");
     const [info, setInfo] = useState("");
     const [pendingPlan, setPendingPlan] = useState(null);
+    const [googleOAuthEnabled, setGoogleOAuthEnabled] = useState(false);
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -80,7 +99,39 @@ function AuthView() {
     };
 
     useEffect(() => {
-        if (!GOOGLE_CLIENT_ID || !googleButtonRef.current) return;
+        let alive = true;
+
+        const loadAuthCapabilities = async () => {
+            if (!isUsableGoogleClientId(GOOGLE_CLIENT_ID)) {
+                setGoogleOAuthEnabled(false);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/capabilities`, {
+                    credentials: "include",
+                });
+                const data = await readJson(res);
+
+                if (alive) {
+                    setGoogleOAuthEnabled(Boolean(res.ok && data.success && data.capabilities?.googleOAuth));
+                }
+            } catch {
+                if (alive) {
+                    setGoogleOAuthEnabled(false);
+                }
+            }
+        };
+
+        loadAuthCapabilities();
+
+        return () => {
+            alive = false;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!googleOAuthEnabled || !googleButtonRef.current) return;
 
         const initializeGoogle = () => {
             if (!window.google?.accounts?.id || !googleButtonRef.current) return;
@@ -96,7 +147,7 @@ function AuthView() {
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({ credential: response.credential }),
                         });
-                        const data = await res.json();
+                        const data = await readJson(res);
                         if (!res.ok || !data.success) throw new Error(data.message || "Google sign-in failed");
                         finishLogin(data.user);
                     } catch (err) {
@@ -134,7 +185,7 @@ function AuthView() {
         script.defer = true;
         script.onload = initializeGoogle;
         document.body.appendChild(script);
-    }, [pendingPlan]);
+    }, [googleOAuthEnabled, pendingPlan]);
 
     const handleCredentialsAuth = async (event) => {
         event.preventDefault();
@@ -151,7 +202,7 @@ function AuthView() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(body),
             });
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok || !data.success) throw new Error(data.message || "Authentication failed");
             finishLogin(data.user);
         } catch (err) {
@@ -173,7 +224,7 @@ function AuthView() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email }),
             });
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok || !data.success) throw new Error(data.message || "Unable to send reset code");
             setResetCodeSent(true);
             showMessage("", data.message || "Reset code sent to your email.");
@@ -196,7 +247,7 @@ function AuthView() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, code: resetCode, newPassword }),
             });
-            const data = await res.json();
+            const data = await readJson(res);
             if (!res.ok || !data.success) throw new Error(data.message || "Password reset failed");
             setAuthMode("credentials");
             setIsLogin(true);
@@ -383,7 +434,7 @@ function AuthView() {
                         </form>
                     )}
 
-                    {GOOGLE_CLIENT_ID && (
+                    {googleOAuthEnabled && (
                         <>
                             <div className="authDivider"><span>or</span></div>
                             <div ref={googleButtonRef} className="googleSlot" />
